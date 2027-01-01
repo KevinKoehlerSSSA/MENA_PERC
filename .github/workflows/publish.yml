@@ -18,20 +18,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: '4.3'
-          use-public-rspm: true
-
-      - name: Install Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Render Quarto project
-        run: |
-          quarto check
-          quarto render
-        timeout-minutes: 30
+      # The site has moved to kevinkoehler.eu/mena-perc. docs/ now only holds forwards,
+      # so the Quarto site is no longer rendered here.
 
       - name: Upload artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3
